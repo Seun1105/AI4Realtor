@@ -1,0 +1,185 @@
+:root {
+    /* Services Page Variables */
+    --gradient-cyan: linear-gradient(135deg, #00D4FF 0%, #005bea 100%);
+    --gradient-magenta: linear-gradient(135deg, #FF00E6 0%, #c200b3 100%);
+    --gradient-orange: linear-gradient(135deg, #FF4D4D 0%, #F9CB28 100%);
+    --gradient-neon: linear-gradient(135deg, #7F00FF 0%, #E100FF 100%);
+    --text-on-dark: #f3f4f6;
+}
+
+/* Services Page Specific Styles */
+.services-body {
+    background-color: var(--bg-white);
+    color: var(--text-color);
+}
+
+.services-hero {
+    height: 60vh;
+    background: radial-gradient(circle at 50% 50%, #2a0e4b 0%, #0f0518 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.services-hero::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    /* Path adjusted for services/services.css -> ../assets/hero-bg.png */
+    background: url('../assets/hero-bg.png') no-repeat center center/cover;
+    opacity: 0.1;
+    mix-blend-mode: overlay;
+}
+
+.services-hero h1 {
+    font-size: 4rem;
+    background: linear-gradient(to right, #fff, #b49eff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1rem;
+}
+
+/* Service Detail Sections */
+.service-detail-section {
+    display: flex;
+    align-items: center;
+    padding: 6rem 10%;
+    gap: 4rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.service-detail-section:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+.service-detail-text {
+    flex: 1;
+}
+
+.service-detail-visual {
+    flex: 1;
+    height: 400px;
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+}
+
+/* Visual Backgrounds */
+.visual-chatbot {
+    background: url('../assets/images/service-chatbot.png') no-repeat center center/cover;
+}
+
+.visual-intake {
+    background: url('../assets/images/service-intake.png') no-repeat center center/cover;
+}
+
+.visual-followup {
+    background: url('../assets/images/service-followup.png') no-repeat center center/cover;
+}
+
+.visual-content {
+    background: url('../assets/images/service-content.png') no-repeat center center/cover;
+}
+
+.visual-voice {
+    /* Fallback/Original gradient as image generation limit reached, matches theme */
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+}
+
+/* Glassmorphism card inside visual */
+.visual-card {
+    position: absolute;
+    bottom: -20px;
+    left: 20px;
+    right: 20px;
+    background: #1e293b;
+    /* Slate-800 */
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    transform: translateY(0);
+    transition: transform 0.5s ease;
+}
+
+.visual-card h3 {
+    color: white;
+    margin-bottom: 0.5rem;
+}
+
+.visual-card p {
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 0;
+}
+
+.service-detail-section:hover .visual-card {
+    transform: translateY(-40px);
+}
+
+.service-detail-text h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--text-color);
+}
+
+.service-detail-text p {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    margin-bottom: 2rem;
+}
+
+.feature-list li {
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--text-color);
+}
+
+.feature-list i {
+    color: #4facfe;
+    /* Default accent */
+    font-size: 1.2rem;
+}
+
+.visual-chatbot~.service-detail-text i {
+    color: #E100FF;
+}
+
+.visual-intake~.service-detail-text i {
+    color: #00D4FF;
+}
+
+.visual-followup~.service-detail-text i {
+    color: #FF00E6;
+}
+
+.visual-content~.service-detail-text i {
+    color: #FF4D4D;
+}
+
+/* Responsive Services */
+@media (max-width: 900px) {
+    .service-detail-section {
+        flex-direction: column !important;
+        /* Force column on mobile */
+        text-align: center;
+    }
+
+    .service-detail-text,
+    .service-detail-visual {
+        padding: 0;
+    }
+
+    .service-detail-visual {
+        margin-top: 2rem;
+        min-height: 300px;
+    }
+}
